@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌦️ Clothes & Weather – English Vocabulary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky: #3a9bd5;
+      --sun: #f9c74f;
+      --mint: #52b788;
+      --coral: #f4845f;
+      --violet: #7b5ea7;
+      --bg: #f0f7ff;
+      --card: #ffffff;
+      --ink: #1d2d44;
+      --muted: #7a8fa6;
+      --radius: 20px;
+      --shadow: 0 8px 32px rgba(58,155,213,0.13);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* === HEADER === */
+    .site-header {
+      background: linear-gradient(135deg, #1d6fa4 0%, #3a9bd5 50%, #52b788 100%);
+      padding: 36px 24px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .site-header h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: #fff;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      position: relative;
+    }
+    .site-header .sub {
+      color: rgba(255,255,255,0.88);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 8px;
+      position: relative;
+    }
+    .site-header .sub em { color: rgba(255,255,255,0.7); font-style: italic; font-weight: 400; }
+    .header-icons {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 14px;
+      animation: sway 3s ease-in-out infinite alternate;
+      position: relative;
+    }
+    @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+    /* === TABS === */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      background: #fff;
+      border-bottom: 3px solid #e4eff9;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 16px 22px;
+      white-space: nowrap;
+      border-bottom: 4px solid transparent;
+      margin-bottom: -3px;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .tab-btn:hover { color: var(--sky); background: #f0f7ff; }
+    .tab-btn.active { color: var(--sky); border-bottom-color: var(--sky); }
+    .tab-btn .tab-emoji { display: block; font-size: 1.4rem; margin-bottom: 2px; }
+
+    /* === PANELS === */
+    .panel { display: none; max-width: 860px; margin: 0 auto; padding: 32px 20px 60px; }
+    .panel.active { display: block; animation: fadePanel 0.35s ease both; }
+    @keyframes fadePanel { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+    /* === PANEL TITLES === */
+    .panel-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .panel-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    /* === CARDS === */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: var(--sky);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* === VOCAB (FLASHCARDS) === */
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .fc-card {
+      perspective: 700px;
+      cursor: pointer;
+      height: 130px;
+    }
+    .fc-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+      border-radius: 16px;
+    }
+    .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+    .fc-front, .fc-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+    .fc-front {
+      background: linear-gradient(135deg, #e8f4fd, #d0eaf8);
+      border: 2px solid #b0d8f0;
+      color: var(--sky);
+    }
+    .fc-back {
+      background: linear-gradient(135deg, #d6f5e5, #b8ebd0);
+      border: 2px solid #88d5a8;
+      color: #2d7a4f;
+      transform: rotateY(180deg);
+    }
+    .fc-emoji { font-size: 2.4rem; }
+    .fc-word { font-size: 1rem; font-family: 'Fredoka One', cursive; }
+    .fc-translation { font-size: 0.82rem; color: #4a9e6e; font-weight: 600; }
+    .fc-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+    .fc-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .fc-counter {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--muted);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* === BTN STYLES === */
+    .btn {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      padding: 10px 24px;
+      letter-spacing: 0.5px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: linear-gradient(135deg, #3a9bd5, #1d6fa4); color: #fff; box-shadow: 0 4px 14px rgba(58,155,213,0.35); }
+    .btn-ghost { background: #f0f7ff; color: var(--sky); border: 2px solid #c8e6f7; }
+    .btn-green { background: linear-gradient(135deg, #52b788, #2d9e5f); color: #fff; box-shadow: 0 4px 14px rgba(82,183,136,0.35); }
+    .btn-sm { padding: 7px 18px; font-size: 0.9rem; }
+
+    /* === INSTRUCTIONS BOX === */
+    .inst-box {
+      background: linear-gradient(135deg, #f0f7ff, #e8f4fd);
+      border-left: 4px solid var(--sky);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: #4a6780;
+    }
+    .inst-box .es { font-style: italic; color: #6a87a0; margin-top: 5px; font-size: 0.87rem; }
+
+    /* === FILL IN THE BLANK === */
+    .blank-q {
+      background: #f8fbff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 10px 0;
+      font-size: 1.05rem;
+      line-height: 2;
+      border: 2px solid #e4eff9;
+    }
+    .blank-q .qnum {
+      font-family: 'Fredoka One', cursive;
+      color: var(--sky);
+      font-size: 1.1rem;
+      margin-right: 8px;
+    }
+    .fill-input {
+      border: none;
+      border-bottom: 3px solid #b0d0ee;
+      background: transparent;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sky);
+      width: 130px;
+      text-align: center;
+      outline: none;
+      padding: 2px 4px;
+      transition: border-color 0.2s;
+    }
+    .fill-input:focus { border-color: var(--sky); }
+    .fill-input.correct { border-color: var(--mint); color: #2d7a4f; }
+    .fill-input.wrong { border-color: var(--coral); color: #b03a2e; }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .word-chip {
+      background: #fff;
+      border: 2px solid #c8e6f7;
+      border-radius: 50px;
+      padding: 5px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--sky);
+      cursor: default;
+    }
+
+    /* === MATCHING === */
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .match-left {
+      background: linear-gradient(135deg, #e8f4fd, #d0eaf8);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: right;
+      color: #1d6fa4;
+    }
+    .match-arrow { color: var(--muted); font-size: 1.4rem; }
+    .match-select {
+      background: #fff;
+      border: 2px solid #c8e6f7;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+      cursor: pointer;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    .match-select:focus { border-color: var(--sky); }
+    .match-select.correct { border-color: var(--mint); background: #eafaf2; color: #2d7a4f; }
+    .match-select.wrong { border-color: var(--coral); background: #fff0ec; color: #b03a2e; }
+
+    /* === CLOZE TEST === */
+    .cloze-q {
+      background: #fffaf2;
+      border: 2px solid #fde9c0;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 10px 0;
+      font-size: 1rem;
+      line-height: 2;
+    }
+    .cloze-select {
+      display: inline-block;
+      border: 2px solid #f5d07a;
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      cursor: pointer;
+      margin: 0 4px;
+      transition: border-color 0.2s;
+    }
+    .cloze-select:focus { border-color: var(--sun); }
+    .cloze-select.correct { border-color: var(--mint); background: #eafaf2; color: #2d7a4f; }
+    .cloze-select.wrong { border-color: var(--coral); background: #fff0ec; color: #b03a2e; }
+
+    /* === READING === */
+    .passage {
+      background: linear-gradient(135deg, #f8fbff, #edf4fc);
+      border-radius: 16px;
+      padding: 24px 28px;
+      font-size: 1rem;
+      line-height: 1.9;
+      border: 1.5px solid #c8dff0;
+      margin-bottom: 24px;
+    }
+    .passage p { margin-bottom: 12px; }
+    .passage p:last-child { margin-bottom: 0; }
+    .passage strong { color: #1d6fa4; }
+    .passage .season-tag {
+      display: inline-block;
+      background: var(--sky);
+      color: #fff;
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-right: 4px;
+      font-family: 'Fredoka One', cursive;
+    }
+
+    .rc-q {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 12px 0;
+      border: 2px solid #e4eff9;
+    }
+    .rc-q .qtext {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+    .rc-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rc-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid #dde8f5;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #f8fbff;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+    .rc-option:hover { border-color: var(--sky); background: #e8f4fd; }
+    .rc-option input[type="radio"] { display: none; }
+    .rc-radio-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2.5px solid #b0cce0;
+      flex-shrink: 0;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .rc-option:has(input:checked) .rc-radio-dot {
+      border-color: var(--sky);
+      background: var(--sky);
+    }
+    .rc-option:has(input:checked) .rc-radio-dot::after {
+      content: '';
+      display: block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .rc-option:has(input:checked) { border-color: var(--sky); background: #e8f4fd; }
+    .rc-option.correct { border-color: var(--mint) !important; background: #eafaf2 !important; }
+    .rc-option.correct .rc-radio-dot { border-color: var(--mint) !important; background: var(--mint) !important; }
+    .rc-option.wrong { border-color: var(--coral) !important; background: #fff0ec !important; }
+    .rc-option.wrong .rc-radio-dot { border-color: var(--coral) !important; background: var(--coral) !important; }
+
+    /* === SCORE BANNER === */
+    .score-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.15rem;
+      text-align: center;
+      animation: popIn 0.3s ease both;
+    }
+    @keyframes popIn { from { transform: scale(0.85); opacity:0; } to { transform: scale(1); opacity:1; } }
+    .score-pass { background: #d8f5e8; color: #1a6e3a; border: 2px solid #90d9b0; }
+    .score-fail { background: #fde8e4; color: #952b1a; border: 2px solid #f5a898; }
+
+    /* === DIVIDER === */
+    .ex-divider { margin: 30px 0; border: none; height: 2px; background: linear-gradient(90deg, transparent, #d0e8f5, transparent); }
+
+    /* === PROGRESS ROW === */
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(58,155,213,0.08);
+    }
+    .progress-label { font-family:'Fredoka One',cursive; font-size: 0.95rem; color: var(--muted); white-space: nowrap; }
+    .progress-track { flex:1; height: 10px; background: #e4eff9; border-radius: 50px; overflow:hidden; }
+    .progress-fill { height:100%; border-radius:50px; background: linear-gradient(90deg, var(--sky), var(--mint)); width: 0%; transition: width 0.5s ease; }
+    .progress-score { font-family:'Fredoka One',cursive; font-size: 0.95rem; color: var(--sky); min-width: 40px; text-align: right; }
+
+    /* === VIDEO === */
+    .video-wrapper { position:relative; padding-bottom:56.25%; height:0; border-radius:16px; overflow:hidden; box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+    .video-wrapper iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
+    .video-label { font-family:'Fredoka One',cursive; font-size:1.05rem; color: var(--violet); margin-bottom:8px; }
+    .video-desc { font-size:0.92rem; color: var(--muted); margin-bottom:14px; line-height:1.6; }
+
+    /* === WORDWALL GAMES === */
+    .ww-game-label { font-family:'Fredoka One',cursive; font-size:1.05rem; color:#0284c7; margin-bottom:6px; }
+    .ww-game-desc { font-size:0.92rem; color:var(--muted); margin-bottom:14px; line-height:1.6; }
+    .ww-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.11);
+      border: 2px solid #bae6fd;
+      margin-bottom: 12px;
+    }
+    .ww-frame-wrap iframe { width:100%; height:100%; border:none; display:block; }
+    .ww-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #06b6d4, #0284c7);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+      box-shadow: 0 3px 12px rgba(6,182,212,0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .ww-open-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(6,182,212,0.42); }
+
+    /* responsive */
+    @media(max-width:560px){
+      .tab-btn { padding: 12px 14px; font-size: 0.88rem; }
+      .match-row { grid-template-columns: 1fr; }
+      .match-arrow { display: none; }
+      .fc-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <span class="header-icons">☀️ 🌧️ ❄️ 👗 🧥 🌂</span>
+  <h1>Clothes &amp; Weather</h1>
+  <p class="sub">English Vocabulary Fun! &nbsp;·&nbsp; <em>¡Vocabulario en inglés!</em></p>
+</header>
+
+<!-- TABS -->
+<nav class="tabs-bar" role="tablist">
+  <button class="tab-btn active" onclick="switchTab('vocab')" id="tab-vocab">
+    <span class="tab-emoji">📚</span>Flashcards
+  </button>
+  <button class="tab-btn" onclick="switchTab('fill')" id="tab-fill">
+    <span class="tab-emoji">✏️</span>Fill Blank
+  </button>
+  <button class="tab-btn" onclick="switchTab('match')" id="tab-match">
+    <span class="tab-emoji">🔗</span>Matching
+  </button>
+  <button class="tab-btn" onclick="switchTab('cloze')" id="tab-cloze">
+    <span class="tab-emoji">🧩</span>Cloze Test
+  </button>
+  <button class="tab-btn" onclick="switchTab('reading')" id="tab-reading">
+    <span class="tab-emoji">📖</span>Reading
+  </button>
+  <button class="tab-btn" onclick="switchTab('videos')" id="tab-videos">
+    <span class="tab-emoji">🎬</span>Videos
+  </button>
+  <button class="tab-btn" onclick="switchTab('games')" id="tab-games">
+    <span class="tab-emoji">🎮</span>Games
+  </button>
+</nav>
+
+<!-- ===========================
+     PANEL 1: FLASHCARDS
+=========================== -->
+<div class="panel active" id="panel-vocab">
+  <h2 class="panel-title">📚 Flashcards · Tarjetas de vocabulario</h2>
+  <p class="panel-subtitle">Click each card to flip it and see the Spanish translation! · ¡Haz clic para girar la tarjeta!</p>
+
+  <div class="card">
+    <div class="card-title">☁️ Weather Words</div>
+    <div class="fc-grid" id="weather-cards"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👕 Clothing Words</div>
+    <div class="fc-grid" id="clothes-cards"></div>
+  </div>
+</div>
+
+<!-- ===========================
+     PANEL 2: FILL IN THE BLANK
+=========================== -->
+<div class="panel" id="panel-fill">
+  <h2 class="panel-title">✏️ Fill in the Blank · Completa los espacios</h2>
+  <p class="panel-subtitle">Choose the correct word from the word bank below each exercise.</p>
+
+  <div class="progress-strip">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+    <span class="progress-score" id="score-fill-txt">–</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📝 Exercise 1 – Weather</div>
+    <div class="inst-box">
+      Use the words in the box to fill in the blanks.
+      <div class="es">Usa las palabras del recuadro para completar los espacios.</div>
+    </div>
+    <div class="word-bank">
+      <span class="word-chip">☀️ sunny</span>
+      <span class="word-chip">❄️ cold</span>
+      <span class="word-chip">🌧️ rainy</span>
+      <span class="word-chip">💨 windy</span>
+      <span class="word-chip">🌤️ warm</span>
+    </div>
+    <div class="blank-q"><span class="qnum">1.</span> It is very <input class="fill-input" id="f1" autocomplete="off" placeholder="?"> today. I need to wear my coat and gloves. ❄️</div>
+    <div class="blank-q"><span class="qnum">2.</span> The weather is <input class="fill-input" id="f2" autocomplete="off" placeholder="?">! Let's wear T-shirts and sunglasses. ☀️</div>
+    <div class="blank-q"><span class="qnum">3.</span> It is <input class="fill-input" id="f3" autocomplete="off" placeholder="?"> outside. Take your umbrella! 🌧️</div>
+    <div class="blank-q"><span class="qnum">4.</span> The wind is very strong today. It is very <input class="fill-input" id="f4" autocomplete="off" placeholder="?">. 💨</div>
+    <div class="blank-q"><span class="qnum">5.</span> Spring is here! The weather is <input class="fill-input" id="f5" autocomplete="off" placeholder="?"> and pleasant. 🌸</div>
+    <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="checkFill()">✅ Check Answers</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetFill()">🔄 Reset</button>
+    </div>
+    <div class="score-banner" id="fill-score"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📝 Exercise 2 – Clothes</div>
+    <div class="inst-box">
+      Use the words in the box to complete each sentence.
+      <div class="es">Usa las palabras del recuadro para completar cada oración.</div>
+    </div>
+    <div class="word-bank">
+      <span class="word-chip">🧥 coat</span>
+      <span class="word-chip">🌂 umbrella</span>
+      <span class="word-chip">🧤 gloves</span>
+      <span class="word-chip">🩴 sandals</span>
+      <span class="word-chip">😎 sunglasses</span>
+    </div>
+    <div class="blank-q"><span class="qnum">6.</span> On a hot, sunny day, I wear my <input class="fill-input" id="f6" autocomplete="off" placeholder="?"> to protect my eyes. 😎</div>
+    <div class="blank-q"><span class="qnum">7.</span> When it rains, I always carry my <input class="fill-input" id="f7" autocomplete="off" placeholder="?"> to stay dry. 🌧️</div>
+    <div class="blank-q"><span class="qnum">8.</span> In winter, I wear <input class="fill-input" id="f8" autocomplete="off" placeholder="?"> to keep my hands warm. ❄️</div>
+    <div class="blank-q"><span class="qnum">9.</span> It's very cold, so I put on my thick <input class="fill-input" id="f9" autocomplete="off" placeholder="?"> before going outside. 🧥</div>
+    <div class="blank-q"><span class="qnum">10.</span> In summer, I love to wear my <input class="fill-input" id="f10" autocomplete="off" placeholder="?"> on my feet. 🩴</div>
+    <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="checkFill2()">✅ Check Answers</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetFill2()">🔄 Reset</button>
+    </div>
+    <div class="score-banner" id="fill2-score"></div>
+  </div>
+</div>
+
+<!-- ===========================
+     PANEL 3: MATCHING
+=========================== -->
+<div class="panel" id="panel-match">
+  <h2 class="panel-title">🔗 Matching · Une con flechas</h2>
+  <p class="panel-subtitle">Match each clothing item to the correct weather. · Une cada prenda con el clima correcto.</p>
+
+  <div class="progress-strip">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-match"></div></div>
+    <span class="progress-score" id="score-match-txt">–</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 Match: Clothes → Weather</div>
+    <div class="inst-box">
+      For each clothing item on the left, choose the weather it is used for on the right.
+      <div class="es">Para cada prenda de ropa de la izquierda, elige el clima al que corresponde.</div>
+    </div>
+
+    <div id="match-rows"></div>
+
+    <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="checkMatch()">✅ Check Answers</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetMatch()">🔄 Reset</button>
+    </div>
+    <div class="score-banner" id="match-score"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 Match: Weather → Description</div>
+    <div class="inst-box">
+      Match each weather word to its correct description.
+      <div class="es">Une cada palabra del clima con su descripción correcta.</div>
+    </div>
+    <div id="match2-rows"></div>
+    <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="checkMatch2()">✅ Check Answers</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetMatch2()">🔄 Reset</button>
+    </div>
+    <div class="score-banner" id="match2-score"></div>
+  </div>
+</div>
+
+<!-- ===========================
+     PANEL 4: CLOZE TEST
+=========================== -->
+<div class="panel" id="panel-cloze">
+  <h2 class="panel-title">🧩 Cloze Test · Elige la palabra</h2>
+  <p class="panel-subtitle">Choose the best word from the dropdown to complete each sentence.</p>
+
+  <div class="progress-strip">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-cloze"></div></div>
+    <span class="progress-score" id="score-cloze-txt">–</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧩 Exercise A – Sentences</div>
+    <div class="inst-box">
+      Read each sentence carefully and choose the correct word.
+      <div class="es">Lee cada oración con cuidado y elige la palabra correcta.</div>
+    </div>
+    <div id="cloze-qs"></div>
+    <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="checkCloze()">✅ Check Answers</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetCloze()">🔄 Reset</button>
+    </div>
+    <div class="score-banner" id="cloze-score"></div>
+  </div>
+</div>
+
+<!-- ===========================
+     PANEL 5: READING
+=========================== -->
+<div class="panel" id="panel-reading">
+  <h2 class="panel-title">📖 Reading Comprehension</h2>
+  <p class="panel-subtitle">Read the passage, then answer the multiple-choice questions. · Lee el texto y responde las preguntas.</p>
+
+  <div class="progress-strip">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-reading"></div></div>
+    <span class="progress-score" id="score-reading-txt">–</span>
+  </div>
+
+  <div class="card">
+    <div class="passage">
+      <p>My name is <strong>Emma</strong>, and I live in a country with four seasons: spring, summer, autumn, and winter. Each season has different weather, and I choose my clothes carefully!</p>
+      <p>In <span class="season-tag">WINTER</span> the weather is very <strong>cold</strong> and it often <strong>snows</strong>. I always wear a thick <strong>coat</strong>, a warm <strong>scarf</strong>, <strong>gloves</strong>, and <strong>boots</strong>. My favourite hat is a bright red wool hat that my grandmother made for me.</p>
+      <p>In <span class="season-tag">SPRING</span> the weather gets warmer and sometimes it <strong>rains</strong>. I wear a light <strong>jacket</strong> and carry my <strong>umbrella</strong> just in case.</p>
+      <p><span class="season-tag">SUMMER</span> is my favourite season because it is <strong>warm</strong> and <strong>sunny</strong>. I love wearing <strong>T-shirts</strong>, <strong>shorts</strong>, <strong>sandals</strong>, and <strong>sunglasses</strong> to protect my eyes from the bright sun.</p>
+      <p>In <span class="season-tag">AUTUMN</span> the leaves turn orange and yellow, and the weather becomes <strong>windy</strong> and <strong>cool</strong>. I wear a medium-weight <strong>coat</strong> and a <strong>cap</strong> to protect my head from the wind.</p>
+      <p>No matter the season, choosing the right clothes for the weather keeps us <strong>comfortable, healthy, and happy!</strong> 🌈</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📝 Questions – Choose the best answer</div>
+    <div id="reading-qs"></div>
+    <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="checkReading()">✅ Check Answers</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetReading()">🔄 Reset</button>
+    </div>
+    <div class="score-banner" id="reading-score"></div>
+  </div>
+</div>
+
+<!-- ===========================
+     PANEL 6: VIDEOS
+=========================== -->
+<div class="panel" id="panel-videos">
+  <h2 class="panel-title">🎬 Watch &amp; Learn · Mira y aprende</h2>
+  <p class="panel-subtitle">Watch these videos to practise your English listening skills. · Mira estos videos para practicar tu comprensión auditiva.</p>
+
+  <div class="card">
+    <div class="video-label">🎵 Video 1 – Clothes &amp; Weather Song</div>
+    <div class="video-desc">Listen to this fun animated song to learn clothing and weather words. Pay attention to words like <em>sunny, rainy, coat</em>, and <em>umbrella</em>!</div>
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/_Y_fNXEu0tA" title="Clothes and Weather Song for Kids" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="video-label">🎵 Video 2 – What Are You Wearing Today?</div>
+    <div class="video-desc">Practice asking and answering "What are you wearing?" in different types of weather. Great for learning to describe your outfit!</div>
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/m94Oo5TDWCE" title="What Are You Wearing? – Weather and Clothes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     PANEL 7: WORDWALL GAMES
+=========================== -->
+<div class="panel" id="panel-games">
+  <h2 class="panel-title">🎮 Interactive Games · Juegos interactivos</h2>
+  <p class="panel-subtitle">Play these Wordwall games to practise your clothes vocabulary! · ¡Juega para practicar el vocabulario de ropa!</p>
+
+  <div class="card">
+    <div class="ww-game-label">🎯 Game 1 – Clothes Quiz</div>
+    <div class="ww-game-desc">Match the word to the picture as fast as you can! · ¡Une la palabra con la imagen lo más rápido posible!</div>
+    <div class="ww-frame-wrap">
+      <iframe src="https://wordwall.net/embed/32646555" title="Wordwall – Clothes Quiz 1" allow="fullscreen" loading="lazy"></iframe>
+    </div>
+    <a class="ww-open-btn" href="https://wordwall.net/es/resource/32646555/clothes" target="_blank" rel="noopener">🔗 Open in new tab</a>
+  </div>
+
+  <div class="card">
+    <div class="ww-game-label">🔤 Game 2 – Clothes Word Challenge</div>
+    <div class="ww-game-desc">Can you identify all the clothing items? · ¿Puedes identificar todas las prendas?</div>
+    <div class="ww-frame-wrap">
+      <iframe src="https://wordwall.net/embed/19167347" title="Wordwall – Clothes Word Challenge" allow="fullscreen" loading="lazy"></iframe>
+    </div>
+    <a class="ww-open-btn" href="https://wordwall.net/es/resource/19167347/clothes" target="_blank" rel="noopener">🔗 Open in new tab</a>
+  </div>
+
+  <div class="card">
+    <div class="ww-game-label">👗 Game 3 – English Clothes Activities</div>
+    <div class="ww-game-desc">A complete clothes vocabulary activity — great for reviewing everything! · ¡Repasa todo el vocabulario aprendido!</div>
+    <div class="ww-frame-wrap">
+      <iframe src="https://wordwall.net/embed/3177491" title="Wordwall – English Clothes" allow="fullscreen" loading="lazy"></iframe>
+    </div>
+    <a class="ww-open-btn" href="https://wordwall.net/es/resource/3177491/english/clothes" target="_blank" rel="noopener">🔗 Open in new tab</a>
+  </div>
+</div>
+<script>
+/* =========================================
+   DATA
+========================================= */
+const weatherWords = [
+  { emoji:'☀️', en:'sunny',   es:'soleado' },
+  { emoji:'🌧️', en:'rainy',   es:'lluvioso' },
+  { emoji:'❄️', en:'snowy',   es:'nevado' },
+  { emoji:'💨', en:'windy',   es:'ventoso' },
+  { emoji:'☁️', en:'cloudy',  es:'nublado' },
+  { emoji:'🌡️', en:'hot',     es:'caliente' },
+  { emoji:'🥶', en:'cold',    es:'frío' },
+  { emoji:'🌤️', en:'warm',    es:'cálido' },
+];
+const clothesWords = [
+  { emoji:'🧥', en:'coat',        es:'abrigo' },
+  { emoji:'👒', en:'hat',         es:'sombrero' },
+  { emoji:'🌂', en:'umbrella',    es:'paraguas' },
+  { emoji:'🧤', en:'gloves',      es:'guantes' },
+  { emoji:'🧣', en:'scarf',       es:'bufanda' },
+  { emoji:'👗', en:'dress',       es:'vestido' },
+  { emoji:'👟', en:'boots',       es:'botas' },
+  { emoji:'😎', en:'sunglasses',  es:'gafas de sol' },
+  { emoji:'🩴', en:'sandals',     es:'sandalias' },
+  { emoji:'👕', en:'T-shirt',     es:'camiseta' },
+  { emoji:'🧦', en:'socks',       es:'calcetines' },
+  { emoji:'🧢', en:'cap',         es:'gorra' },
+];
+
+/* =========================================
+   TABS
+========================================= */
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+/* =========================================
+   FLASHCARDS
+========================================= */
+function buildFlashcards() {
+  function renderGroup(words, containerId) {
+    const c = document.getElementById(containerId);
+    c.innerHTML = '';
+    words.forEach(w => {
+      const card = document.createElement('div');
+      card.className = 'fc-card';
+      card.innerHTML = `
+        <div class="fc-inner">
+          <div class="fc-front">
+            <span class="fc-emoji">${w.emoji}</span>
+            <span class="fc-word">${w.en}</span>
+            <span class="fc-hint">tap to flip</span>
+          </div>
+          <div class="fc-back">
+            <span class="fc-emoji">${w.emoji}</span>
+            <span class="fc-word">${w.en}</span>
+            <span class="fc-translation">${w.es}</span>
+          </div>
+        </div>`;
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+      c.appendChild(card);
+    });
+  }
+  renderGroup(weatherWords, 'weather-cards');
+  renderGroup(clothesWords, 'clothes-cards');
+}
+
+/* =========================================
+   FILL IN THE BLANK – Ex 1
+========================================= */
+const fillData1 = { f1:'cold', f2:'sunny', f3:'rainy', f4:'windy', f5:'warm' };
+const fillData2 = { f6:'sunglasses', f7:'umbrella', f8:'gloves', f9:'coat', f10:'sandals' };
+
+function checkFillGroup(data, scoreId, progId, scoreTxtId) {
+  let correct = 0;
+  const total = Object.keys(data).length;
+  for (const [id, ans] of Object.entries(data)) {
+    const el = document.getElementById(id);
+    el.classList.remove('correct','wrong');
+    if (el.value.trim().toLowerCase() === ans) { el.classList.add('correct'); correct++; }
+    else el.classList.add('wrong');
+  }
+  showScore(scoreId, correct, total);
+  updateProg(progId, scoreTxtId, correct, total);
+}
+function checkFill()  { checkFillGroup(fillData1, 'fill-score',  'prog-fill', 'score-fill-txt'); }
+function checkFill2() { checkFillGroup(fillData2, 'fill2-score', 'prog-fill', 'score-fill-txt'); }
+
+function resetFill() {
+  Object.keys(fillData1).forEach(id => { const e=document.getElementById(id); e.value=''; e.classList.remove('correct','wrong'); });
+  hide('fill-score');
+}
+function resetFill2() {
+  Object.keys(fillData2).forEach(id => { const e=document.getElementById(id); e.value=''; e.classList.remove('correct','wrong'); });
+  hide('fill2-score');
+}
+
+/* =========================================
+   MATCHING
+========================================= */
+const matchPairs1 = [
+  { left:'🧥 Coat',        correct:'cold',  opts:['cold / snowy','hot / sunny','rainy','windy'] },
+  { left:'😎 Sunglasses',  correct:'hot',   opts:['cold / snowy','hot / sunny','rainy','windy'] },
+  { left:'🌂 Umbrella',    correct:'rainy', opts:['cold / snowy','hot / sunny','rainy','windy'] },
+  { left:'🧤 Gloves',      correct:'cold',  opts:['cold / snowy','hot / sunny','rainy','windy'] },
+  { left:'🩴 Sandals',     correct:'hot',   opts:['cold / snowy','hot / sunny','rainy','windy'] },
+  { left:'🧣 Scarf',       correct:'cold',  opts:['cold / snowy','hot / sunny','rainy','windy'] },
+];
+const answerMap1 = { 'cold / snowy':'cold','hot / sunny':'hot','rainy':'rainy','windy':'windy' };
+
+const matchPairs2 = [
+  { left:'☀️ Sunny',   correct:'a', opts:['a. The sky is bright and the sun shines.','b. It is very cold and water falls as snow.','c. Dark clouds cover the sky.','d. Strong air moves around us.'] },
+  { left:'❄️ Snowy',   correct:'b', opts:['a. The sky is bright and the sun shines.','b. It is very cold and water falls as snow.','c. Dark clouds cover the sky.','d. Strong air moves around us.'] },
+  { left:'☁️ Cloudy',  correct:'c', opts:['a. The sky is bright and the sun shines.','b. It is very cold and water falls as snow.','c. Dark clouds cover the sky.','d. Strong air moves around us.'] },
+  { left:'💨 Windy',   correct:'d', opts:['a. The sky is bright and the sun shines.','b. It is very cold and water falls as snow.','c. Dark clouds cover the sky.','d. Strong air moves around us.'] },
+];
+
+function buildMatchRows(pairs, containerId, prefix) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  pairs.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'match-row';
+    const selOpts = p.opts.map(o => `<option value="${o.startsWith('a.')||o.startsWith('b.')||o.startsWith('c.')||o.startsWith('d.') ? o[0] : o}">${o}</option>`).join('');
+    row.innerHTML = `
+      <div class="match-left">${p.left}</div>
+      <div class="match-arrow">→</div>
+      <div>
+        <select class="match-select" id="${prefix}${i}">
+          <option value="">– choose –</option>
+          ${p.opts.map(o => {
+            const val = (o.match(/^[a-d]\./)) ? o[0] : o;
+            return `<option value="${val}">${o}</option>`;
+          }).join('')}
+        </select>
+      </div>`;
+    c.appendChild(row);
+  });
+}
+
+function checkMatchGroup(pairs, prefix, correctFn, scoreId, progId, scoreTxtId) {
+  let correct = 0;
+  pairs.forEach((p, i) => {
+    const el = document.getElementById(prefix+i);
+    el.classList.remove('correct','wrong');
+    const val = el.value;
+    const isCorrect = val === p.correct || (answerMap1[val] && answerMap1[val] === p.correct);
+    if (isCorrect) { el.classList.add('correct'); correct++; }
+    else if (val) el.classList.add('wrong');
+  });
+  showScore(scoreId, correct, pairs.length);
+  updateProg(progId, scoreTxtId, correct, pairs.length);
+}
+
+function checkMatch()  {
+  let correct = 0;
+  matchPairs1.forEach((p, i) => {
+    const el = document.getElementById('m1_'+i);
+    el.classList.remove('correct','wrong');
+    const mapped = answerMap1[el.value] || el.value;
+    if (mapped === p.correct) { el.classList.add('correct'); correct++; }
+    else if (el.value) el.classList.add('wrong');
+  });
+  showScore('match-score', correct, matchPairs1.length);
+  updateProg('prog-match', 'score-match-txt', correct, matchPairs1.length);
+}
+function checkMatch2() {
+  let correct = 0;
+  matchPairs2.forEach((p, i) => {
+    const el = document.getElementById('m2_'+i);
+    el.classList.remove('correct','wrong');
+    if (el.value === p.correct) { el.classList.add('correct'); correct++; }
+    else if (el.value) el.classList.add('wrong');
+  });
+  showScore('match2-score', correct, matchPairs2.length);
+  updateProg('prog-match', 'score-match-txt', correct, matchPairs2.length);
+}
+function resetMatch() {
+  matchPairs1.forEach((_,i) => { const e=document.getElementById('m1_'+i); e.value=''; e.classList.remove('correct','wrong'); });
+  hide('match-score');
+}
+function resetMatch2() {
+  matchPairs2.forEach((_,i) => { const e=document.getElementById('m2_'+i); e.value=''; e.classList.remove('correct','wrong'); });
+  hide('match2-score');
+}
+
+function buildMatching() {
+  // Match 1
+  const c1 = document.getElementById('match-rows');
+  c1.innerHTML = '';
+  matchPairs1.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'match-row';
+    row.innerHTML = `
+      <div class="match-left">${p.left}</div>
+      <div class="match-arrow">→</div>
+      <div>
+        <select class="match-select" id="m1_${i}">
+          <option value="">– choose –</option>
+          ${p.opts.map(o => `<option value="${answerMap1[o]||o}">${o}</option>`).join('')}
+        </select>
+      </div>`;
+    c1.appendChild(row);
+  });
+  // Match 2
+  const c2 = document.getElementById('match2-rows');
+  c2.innerHTML = '';
+  matchPairs2.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'match-row';
+    row.innerHTML = `
+      <div class="match-left">${p.left}</div>
+      <div class="match-arrow">→</div>
+      <div>
+        <select class="match-select" id="m2_${i}">
+          <option value="">– choose –</option>
+          ${p.opts.map(o => `<option value="${o[0]}">${o}</option>`).join('')}
+        </select>
+      </div>`;
+    c2.appendChild(row);
+  });
+}
+
+/* =========================================
+   CLOZE TEST
+========================================= */
+const clozeData = [
+  {
+    before: 'When it is',
+    after: ', children love to build snowmen outside.',
+    opts: ['sunny','snowy','windy'],
+    correct: 'snowy'
+  },
+  {
+    before: 'On a very',
+    after: ' day, people wear shorts and drink cold water.',
+    opts: ['cold','cloudy','hot'],
+    correct: 'hot'
+  },
+  {
+    before: 'You should open your umbrella when it starts to',
+    after: '.',
+    opts: ['snow','rain','shine'],
+    correct: 'rain'
+  },
+  {
+    before: 'Emma wears a',
+    after: ' and gloves to keep warm in cold weather.',
+    opts: ['dress','scarf','cap'],
+    correct: 'scarf'
+  },
+  {
+    before: 'In summer, Maria wore her favourite',
+    after: ' and sandals to the park.',
+    opts: ['boots','coat','dress'],
+    correct: 'dress'
+  },
+  {
+    before: 'The sky is full of dark clouds. It is very',
+    after: ' today.',
+    opts: ['sunny','cloudy','warm'],
+    correct: 'cloudy'
+  },
+  {
+    before: 'It is very cold outside. I need my',
+    after: ' to keep my feet warm and dry.',
+    opts: ['sandals','boots','cap'],
+    correct: 'boots'
+  },
+  {
+    before: 'I always wear',
+    after: ' to protect my eyes on a bright sunny day.',
+    opts: ['gloves','boots','sunglasses'],
+    correct: 'sunglasses'
+  },
+];
+
+function buildCloze() {
+  const c = document.getElementById('cloze-qs');
+  c.innerHTML = '';
+  clozeData.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'cloze-q';
+    const selOpts = ['– choose –', ...q.opts].map((o,j) => `<option value="${j===0?'':o}">${o}</option>`).join('');
+    div.innerHTML = `<b>${i+1}.</b> ${q.before} <select class="cloze-select" id="cz${i}">${selOpts}</select> ${q.after}`;
+    c.appendChild(div);
+  });
+}
+
+function checkCloze() {
+  let correct = 0;
+  clozeData.forEach((q, i) => {
+    const el = document.getElementById('cz'+i);
+    el.classList.remove('correct','wrong');
+    if (el.value === q.correct) { el.classList.add('correct'); correct++; }
+    else if (el.value) el.classList.add('wrong');
+  });
+  showScore('cloze-score', correct, clozeData.length);
+  updateProg('prog-cloze', 'score-cloze-txt', correct, clozeData.length);
+}
+function resetCloze() {
+  clozeData.forEach((_,i) => { const e=document.getElementById('cz'+i); e.value=''; e.classList.remove('correct','wrong'); });
+  hide('cloze-score');
+}
+
+/* =========================================
+   READING COMPREHENSION
+========================================= */
+const readingQs = [
+  {
+    q: '1. What is the weather like in winter?',
+    opts: ['Warm and sunny', 'Very cold and it often snows', 'Windy and cool', 'Warm and rainy'],
+    correct: 1
+  },
+  {
+    q: '2. What does Emma wear in winter to keep her hands warm?',
+    opts: ['Sandals', 'Sunglasses', 'Gloves', 'A dress'],
+    correct: 2
+  },
+  {
+    q: '3. Why does Emma carry an umbrella in spring?',
+    opts: ['Because it is very cold', 'Because it is windy', 'Because it sometimes rains', 'Because the sun is very bright'],
+    correct: 2
+  },
+  {
+    q: "4. What is Emma's favourite season?",
+    opts: ['Winter', 'Spring', 'Autumn', 'Summer'],
+    correct: 3
+  },
+  {
+    q: '5. What clothes does Emma wear in summer? Choose the correct group.',
+    opts: ['Coat, scarf, gloves, boots', 'T-shirts, shorts, sandals, sunglasses', 'Jacket, umbrella, boots', 'Cap, coat, scarf'],
+    correct: 1
+  },
+  {
+    q: '6. What does the weather become in autumn?',
+    opts: ['Hot and sunny', 'Snowy and cold', 'Windy and cool', 'Warm and rainy'],
+    correct: 2
+  },
+  {
+    q: "7. Who made Emma's favourite red hat?",
+    opts: ['Her mother', 'Her sister', 'Her grandmother', 'Her teacher'],
+    correct: 2
+  },
+  {
+    q: '8. According to Emma, why is it important to choose the right clothes?',
+    opts: ['To look fashionable', 'To keep us comfortable, healthy, and happy', 'To stay at home', 'To save money'],
+    correct: 1
+  },
+];
+
+function buildReading() {
+  const c = document.getElementById('reading-qs');
+  c.innerHTML = '';
+  readingQs.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'rc-q';
+    const opts = q.opts.map((o,oi) => `
+      <label class="rc-option" id="rco_${qi}_${oi}">
+        <input type="radio" name="rq${qi}" value="${oi}">
+        <span class="rc-radio-dot"></span>
+        ${o}
+      </label>`).join('');
+    div.innerHTML = `<div class="qtext">${q.q}</div><div class="rc-options">${opts}</div>`;
+    c.appendChild(div);
+  });
+}
+
+function checkReading() {
+  let correct = 0;
+  readingQs.forEach((q, qi) => {
+    const chosen = document.querySelector(`input[name="rq${qi}"]:checked`);
+    q.opts.forEach((_,oi) => {
+      const lbl = document.getElementById(`rco_${qi}_${oi}`);
+      lbl.classList.remove('correct','wrong');
+    });
+    if (chosen) {
+      const val = parseInt(chosen.value);
+      if (val === q.correct) {
+        document.getElementById(`rco_${qi}_${val}`).classList.add('correct');
+        correct++;
+      } else {
+        document.getElementById(`rco_${qi}_${val}`).classList.add('wrong');
+        document.getElementById(`rco_${qi}_${q.correct}`).classList.add('correct');
+      }
+    }
+  });
+  showScore('reading-score', correct, readingQs.length);
+  updateProg('prog-reading', 'score-reading-txt', correct, readingQs.length);
+}
+function resetReading() {
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.rc-option').forEach(o => o.classList.remove('correct','wrong'));
+  hide('reading-score');
+  updateProg('prog-reading','score-reading-txt',0,readingQs.length);
+}
+
+/* =========================================
+   UTILS
+========================================= */
+function showScore(id, correct, total) {
+  const el = document.getElementById(id);
+  const pct = Math.round(correct/total*100);
+  const emoji = pct===100?'🏆':pct>=60?'👍':'😅';
+  el.textContent = `${emoji}  ${correct} / ${total} correct (${pct}%) — ${pct===100?'Perfect! Excelente!':pct>=60?'Good job! ¡Bien hecho!':'Keep practising! ¡Sigue practicando!'}`;
+  el.className = 'score-banner ' + (pct>=60?'score-pass':'score-fail');
+  el.style.display = 'none';
+  void el.offsetWidth;
+  el.style.display = 'block';
+}
+function updateProg(barId, txtId, correct, total) {
+  const bar = document.getElementById(barId);
+  const txt = document.getElementById(txtId);
+  if (bar) bar.style.width = Math.round(correct/total*100)+'%';
+  if (txt) txt.textContent = correct+'/'+total;
+}
+function hide(id) { const e=document.getElementById(id); if(e) e.style.display='none'; }
+
+/* =========================================
+   INIT
+========================================= */
+buildFlashcards();
+buildMatching();
+buildCloze();
+buildReading();
+</script>
+</body>
+</html>
